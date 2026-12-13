@@ -24,3 +24,21 @@ if (roverSearch && roverTable) {
         });
     });
 }
+// Fleet Table Row Selection
+const tableRows = document.querySelectorAll("#roverTable tr");
+
+tableRows.forEach(function(row) {
+
+    row.addEventListener("click", function() {
+
+        // Remove previous selection
+        tableRows.forEach(function(r) {
+            r.classList.remove("selected");
+        });
+
+        // Highlight clicked row
+        row.classList.add("selected");
+
+    });
+
+});

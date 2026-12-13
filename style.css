@@ -238,9 +238,7 @@ tbody td {
 tbody tr:hover {
     background: #274b70;
 }
-tbody tr:first-child {
-    background: #25496d;
-}
+
 .table-note {
     color: #a9bfd5;
     font-size: 16px;
@@ -404,9 +402,16 @@ tbody tr:first-child {
 }
 
 /* First Row Highlight */
-.fleet-table tbody tr:first-child {
+/* Selected Table Row */
+.fleet-table tbody tr.selected {
     background: #25496d;
     outline: 1px solid #438cff;
+}
+
+/* Hover Effect */
+.fleet-table tbody tr:hover {
+    background: #274b70;
+    cursor: pointer;
 }
 
 /* Hover Effect */
@@ -450,5 +455,32 @@ tbody tr:first-child {
     .rstatus-grid {
         grid-template-columns: 1fr;
     }
+}
+
+/* Smooth Navigation */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+/* Extra Dashboard Sections */
+.extra-section {
+    background: #14243a;
+    border: 1px solid #2a4262;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 30px;
+    min-height: 180px;
+}
+
+.extra-section h1 {
+    color: #54a5ff;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.extra-section p {
+    color: #91a8c5;
+    font-size: 15px;
 }
 
