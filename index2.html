@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript Form Validation Demo</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+    .card {
+      background: #fff;
+      padding: 24px 28px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      width: 100%;
+      max-width: 400px;
+    }
+    h2 { margin-top: 0; }
+    .field { margin-bottom: 16px; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; }
+    input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    input.invalid { border-color: #d93025; }
+    input.valid { border-color: #188038; }
+    .error {
+      color: #d93025;
+      font-size: 0.85rem;
+      min-height: 1.1em;
+      display: block;
+      margin-top: 4px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #1a73e8;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover { background: #1557b0; }
+    #status {
+      margin-top: 14px;
+      font-weight: 600;
+      color: #188038;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Create Account</h2>
+    <!-- novalidate disables default browser tooltips so custom JS handles errors -->
+    <form id="signupForm" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="At least 3 characters" />
+        <small class="error" id="usernameError"></small>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com" />
+        <small class="error" id="emailError"></small>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Min 8 chars, 1 number" />
+        <small class="error" id="passwordError"></small>
+      </div>
+
+      <div class="field">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" placeholder="Re-enter password" />
+        <small class="error" id="confirmPasswordError"></small>
+      </div>
+
+      <button type="submit">Register</button>
+      <div id="status"></div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("signupForm");
+    const username = document.getElementById("username");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const statusMsg = document.getElementById("status");
+
+    function setError(input, message) {
+      const errorEl = document.getElementById(input.id + "Error");
+      errorEl.textContent = message;
+      input.classList.add("invalid");
+      input.classList.remove("valid");
+    }
+
+    function setSuccess(input) {
+      const errorEl = document.getElementById(input.id + "Error");
+      errorEl.textContent = "";
+      input.classList.remove("invalid");
+      input.classList.add("valid");
+    }
+
+    function validateUsername() {
+      const val = username.value.trim();
+      if (val === "") {
+        setError(username, "Username is required.");
+        return false;
+      }
+      if (val.length < 3) {
+        setError(username, "Username must be at least 3 characters.");
+        return false;
+      }
+      setSuccess(username);
+      return true;
+    }
+
+    function validateEmail() {
+      const val = email.value.trim();
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (val === "") {
+        setError(email, "Email is required.");
+        return false;
+      }
+      if (!emailPattern.test(val)) {
+        setError(email, "Please enter a valid email address.");
+        return false;
+      }
+      setSuccess(email);
+      return true;
+    }
+
+    function validatePassword() {
+      const val = password.value;
+      if (val.length < 8) {
+        setError(password, "Password must be at least 8 characters.");
+        return false;
+      }
+      if (!/\d/.test(val)) {
+        setError(password, "Password must include at least one number.");
+        return false;
+      }
+      setSuccess(password);
+      return true;
+    }
+
+    function validateConfirmPassword() {
+      const val = confirmPassword.value;
+      if (val === "") {
+        setError(confirmPassword, "Please confirm your password.");
+        return false;
+      }
+      if (val !== password.value) {
+        setError(confirmPassword, "Passwords do not match.");
+        return false;
+      }
+      setSuccess(confirmPassword);
+      return true;
+    }
+
+    // Real-time feedback as the user types
+    username.addEventListener("input", validateUsername);
+    email.addEventListener("input", validateEmail);
+    password.addEventListener("input", () => {
+      validatePassword();
+      if (confirmPassword.value !== "") validateConfirmPassword();
+    });
+    confirmPassword.addEventListener("input", validateConfirmPassword);
+
+    // Final check on form submission
+    form.addEventListener("submit", function (event) {
+      event.preventDefault(); // Stop default page reload
+
+      const isFormValid =
+        validateUsername() &
+        validateEmail() &
+        validatePassword() &
+        validateConfirmPassword();
+
+      if (isFormValid) {
+        statusMsg.textContent = "Form submitted successfully!";
+        form.reset();
+        document.querySelectorAll("input").forEach((el) => el.classList.remove("valid"));
+      } else {
+        statusMsg.textContent = "";
+      }
+    });
+  </script>
+</body>
+</html>
