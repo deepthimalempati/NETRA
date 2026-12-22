@@ -1,44 +1,34 @@
-function updateClock() {
-    const clock = document.getElementById("clock");
-
-    if (clock) {
-        clock.textContent = new Date().toLocaleTimeString();
+"use strict";
+// Add
+function add() {
+    let a = Number(document.getElementById("num1").value);
+    let b = Number(document.getElementById("num2").value);
+    let result = a + b;
+    document.getElementById("result").innerText = "Result: " + result;
+}
+// Subtract
+function subtract() {
+    let a = Number(document.getElementById("num1").value);
+    let b = Number(document.getElementById("num2").value);
+    let result = a - b;
+    document.getElementById("result").innerText = "Result: " + result;
+}
+// Multiply
+function multiply() {
+    let a = Number(document.getElementById("num1").value);
+    let b = Number(document.getElementById("num2").value);
+    let result = a * b;
+    document.getElementById("result").innerText = "Result: " + result;
+}
+// Divide
+function divide() {
+    let a = Number(document.getElementById("num1").value);
+    let b = Number(document.getElementById("num2").value);
+    if (b === 0) {
+        document.getElementById("result").innerText = "Cannot divide by zero";
+    }
+    else {
+        let result = a / b;
+        document.getElementById("result").innerText = "Result: " + result;
     }
 }
-
-updateClock();
-setInterval(updateClock, 1000);// Fleet Table Search
-const roverSearch = document.getElementById("roverSearch");
-const roverTable = document.getElementById("roverTable");
-if (roverSearch && roverTable) {
-    roverSearch.addEventListener("input", function () {
-        const searchValue = roverSearch.value.toLowerCase();
-        const rows = roverTable.querySelectorAll("tr");
-        rows.forEach(function (row) {
-            const rowData = row.textContent.toLowerCase();
-            if (rowData.includes(searchValue)) {
-                row.style.display = "";
-            } else {
-                row.style.display = "none";
-            }
-        });
-    });
-}
-// Fleet Table Row Selection
-const tableRows = document.querySelectorAll("#roverTable tr");
-
-tableRows.forEach(function(row) {
-
-    row.addEventListener("click", function() {
-
-        // Remove previous selection
-        tableRows.forEach(function(r) {
-            r.classList.remove("selected");
-        });
-
-        // Highlight clicked row
-        row.classList.add("selected");
-
-    });
-
-});
